@@ -6,7 +6,7 @@
  */
 export class Schedule {
   constructor(
-    hour: string,
-    label: string,
+    public hour: string,
+    public label: string,
   ) {}
 }
