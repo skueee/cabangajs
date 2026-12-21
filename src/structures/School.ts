@@ -68,23 +68,23 @@ export class SchoolDegree {
 
 export class SchoolEducationAuthority {
   constructor(
-    tenantId: number,
-    fase: number,
-    name: string,
+    public tenantId: number,
+    public fase: number,
+    public name: string,
   ) {}
 }
 
 export class SchoolEstablishment {
   constructor(
-    fase: number,
-    name: string,
+    public fase: number,
+    public name: string,
   ) {}
 }
 
 export class SchoolSection {
   constructor(
-    active: boolean,
-    degreeName: string,
-    name: string,
+    public active: boolean,
+    public degreeName: string,
+    public name: string,
   ) {}
 }
