@@ -61,7 +61,7 @@ export class Cabanga {
    * @param completed - If the attribution is completed
    * @param remark - A note for the attribution
    */
-  async setAssignmentData(attribution: Attribution, completed: boolean = undefined, remark: string = undefined) {
+  async setAssignmentData(attribution: Attribution, completed: boolean | undefined = undefined, remark: string | undefined = undefined) {
     await this.refreshAccessToken()
     attribution.setData(completed, remark, this.accessToken)
   }
