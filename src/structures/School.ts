@@ -1,3 +1,5 @@
+// TODO: finish School, add SchoolSettings and Holidays
+
 /**
  * A schedule is a little stucture containing a period of an hourtable and a label for it
  *
@@ -11,6 +13,7 @@ export class Schedule {
   ) {}
 }
 
+// TODO: document all of this and related functions
 export class School {
   constructor(
     public activeSchoolYear: number,
