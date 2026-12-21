@@ -2,23 +2,20 @@ import { SetAssignmentStates } from "../routes/Diary"
 
 /**
  * Represents a diary entry. It can include an homework and a lesson subject if the teacher added them.
+ *
+ * @param id - Unique ID for the entry
+ * @param date - Data of the entry
+ * @param done - If the entry is set as done
+ * @param hour - The hour of the entry
+ * @param lessonId - The ID of the lesson (attributionId in the cabanga api response)
+ * @param lessonName - The name of the lesson
+ * @param lessonSubject - Optional; the subject seen at the lesson
+ * @param homework - Optional; the homework to do for this lesson
+ * @param remark - Optional; a remark added by the user
+ * @param studentId - Student identifier
+ * @param schoolId - School identifier
  */
 export class Attribution {
-  /**
-   *
-   * @param id - Unique ID for the entry
-   * @param date - Data of the entry
-   * @param done - If the entry is set as done
-   * @param hour - The hour of the entry
-   * @param lessonId - The ID of the lesson (attributionId in the cabanga api response)
-   * @param lessonName - The name of the lesson
-   * @param lessonSubject - Optional; the subject seen at the lesson
-   * @param homework - Optional; the homework to do for this lesson
-   * @param remark - Optional; a remark added by the user
-   * @param studentId - Student identifier
-   * @param schoolId - School identifier
-   */
-
   constructor(
     public id: number,
     public date: string,
@@ -34,6 +31,7 @@ export class Attribution {
   ) { }
 
   /**
+   * Sets an assignment data
    *
    * @param completed - Optional; updates assignment completion state to the value specified, or let it as it is
    * @param remark - Optional; updates assignment remark to the value specified, or let it as it is

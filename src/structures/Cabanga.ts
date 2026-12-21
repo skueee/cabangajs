@@ -2,6 +2,16 @@ import { AuthRefresh } from "../routes/Auth"
 import { GetAssignmentsList } from "../routes/Diary"
 import { Attribution } from "./Attribution"
 
+/**
+ * The main class
+ *
+ * @param accessToken - The access token to access the info. If you set it to "", and set `accessTokenExpiration` to 0, it will update.
+ * @param accessTokenExpiration - The time left before needing to update the accessToken.
+ * @param refreshToken - The refresh token, to get a new access token.
+ * @param refreshURL - The URL to call to get a new token
+ * @param userId - The id of the student
+ * @param schoolId - The id of the student's school
+ */
 export class Cabanga {
   constructor(
     public accessToken: string,
@@ -12,6 +22,11 @@ export class Cabanga {
     public schoolId: string
   ) { }
 
+  /**
+   * Called when needing to refresh the access token
+   *
+   * @returns If it succeeded
+   */
   async refreshAccessToken(): Promise<boolean> {
     if (!this.refreshToken) {
       throw new Error("No refresh token available. Please authenticate again.")
@@ -27,11 +42,25 @@ export class Cabanga {
   }
 
   // Diary related
+  /**
+   * Returns a list with the attributions in the agenda of the user
+   *
+   * @param from - The start date, in YYYY-MM-DD format
+   * @param to - The end date, in YYYY-MM-DD format
+   * @returns
+   */
   async getAssignments(from: string, to: string) {
     await this.refreshAccessToken()
     return await GetAssignmentsList(this.schoolId, this.userId, this.accessToken, from, to)
   }
 
+  /**
+   * Changes the state of an attribution. Only set the fields you need, the other ones can be undefined.
+   *
+   * @param attribution - An attribution (got with `getAssignments()`) to change the data of
+   * @param completed - If the attribution is completed
+   * @param remark - A note for the attribution
+   */
   async setAssignmentData(attribution: Attribution, completed: boolean = undefined, remark: string = undefined) {
     await this.refreshAccessToken()
     attribution.setData(completed, remark, this.accessToken)
