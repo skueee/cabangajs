@@ -10,3 +10,78 @@ export class Schedule {
     public label: string,
   ) {}
 }
+
+export class School {
+  constructor(
+    public activeSchoolYear: number,
+    public address: SchoolAddress,
+    public administrationAttendanceAPIIntegrationEnabled: boolean,
+    public cabangaLite: boolean,
+    public classes: SchoolClass[],
+    public degrees: SchoolDegree[],
+    public educationAuthority: SchoolEducationAuthority,
+    public elementarySchool: boolean,
+    public followFWBHolidays: boolean,
+    public googleIntegration: boolean,
+    public id: string,
+    public logoLink: string,
+    public microsoftIntegration: boolean,
+    public name: string,
+    public schoolEstablishments: SchoolEstablishment[],
+    public sections: SchoolSection[],
+    public smsCommunicationDisabled: boolean,
+    public staffMemberHorizonSynchronizationEnabled: boolean,
+    public studentHorizonImportCompleted: boolean,
+    public studentHorizonSynchronizationEnabled: boolean,
+  ) {}
+}
+
+export class SchoolAddress {
+  constructor(
+    public city: string,
+    public street: string,
+    public houseNumber: string,
+    public boxNumber: string | null,
+    public postalCode: string,
+    public country: string | null,
+  ) {}
+}
+
+export class SchoolClass {
+  constructor(
+    public id: number,
+    public sectionName: string,
+    public name: string,
+    public active: boolean,
+    public fictive: boolean,
+  ) {}
+}
+
+export class SchoolDegree {
+  constructor(
+    public name: string,
+  ) {}
+}
+
+export class SchoolEducationAuthority {
+  constructor(
+    tenantId: number,
+    fase: number,
+    name: string,
+  ) {}
+}
+
+export class SchoolEstablishment {
+  constructor(
+    fase: number,
+    name: string,
+  ) {}
+}
+
+export class SchoolSection {
+  constructor(
+    active: boolean,
+    degreeName: string,
+    name: string,
+  ) {}
+}
