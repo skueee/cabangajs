@@ -1,5 +1,6 @@
 import { AuthRefresh } from "../routes/Auth"
 import { GetAssignmentsList } from "../routes/Diary"
+import { GetRemarksList } from "../routes/Remarks"
 import { Attribution } from "./Attribution"
 
 /**
@@ -64,5 +65,12 @@ export class Cabanga {
   async setAssignmentData(attribution: Attribution, completed: boolean | undefined = undefined, remark: string | undefined = undefined) {
     await this.refreshAccessToken()
     attribution.setData(completed, remark, this.accessToken)
+  }
+
+  // Remarks related
+
+  async getRemarksList(year: number) {
+    await this.refreshAccessToken()
+    return await GetRemarksList(this.schoolId, this.userId, this.accessToken, year)
   }
 }
