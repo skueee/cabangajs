@@ -51,5 +51,5 @@ export class Remark {
     public viewedByFirstParent: boolean,
     public viewedByParents: RemarkParent[],
     public viewedBySecondParent: boolean,
-  ) { }
+  ) {}
 }

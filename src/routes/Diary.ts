@@ -1,8 +1,8 @@
 import { BASE_URL, USER_DIARY, USER_DIARY_ASSIGNMENT } from "../rest/endpoints";
 import { RestManager } from "../rest/RESTManager";
-import { Attribution } from "../structures/Attribution"
+import { Attribution } from "../structures/Attribution";
 
-const manager = new RestManager(BASE_URL())
+const manager = new RestManager(BASE_URL());
 
 /**
  * Returns a list with the attributions in the agenda of the user
@@ -14,24 +14,37 @@ const manager = new RestManager(BASE_URL())
  * @param to - The end date, in YYYY-MM-DD format
  * @returns
  */
-export async function GetAssignmentsList(schoolId: string, studentId: string, accessToken: string, from: string, to: string) {
-  const response = await manager.get<any[]>(USER_DIARY(schoolId, studentId), {"from": from, "to": to}, {"Authorization": "bearer " + accessToken})
+export async function GetAssignmentsList(
+  schoolId: string,
+  studentId: string,
+  accessToken: string,
+  from: string,
+  to: string,
+) {
+  const response = await manager.get<any[]>(
+    USER_DIARY(schoolId, studentId),
+    { from: from, to: to },
+    { Authorization: "bearer " + accessToken },
+  );
 
-  const attributions: Attribution[] = response.map((item: any) => new Attribution(
-    item.id,
-    item.date,
-    item.homeworkDone,
-    item.hour,
-    item.attributionId,
-    item.lessonName,
-    item.lessonSubject ?? null,
-    item.homework ?? null,
-    item.remark ?? null,
-    studentId,
-    schoolId
-  ))
+  const attributions: Attribution[] = response.map(
+    (item: any) =>
+      new Attribution(
+        item.id,
+        item.date,
+        item.homeworkDone,
+        item.hour,
+        item.attributionId,
+        item.lessonName,
+        item.lessonSubject ?? null,
+        item.homework ?? null,
+        item.remark ?? null,
+        studentId,
+        schoolId,
+      ),
+  );
 
-  return attributions
+  return attributions;
 }
 
 /**
@@ -49,17 +62,16 @@ export async function SetAssignmentStates(
   schoolId: string,
   completed: boolean,
   remark: string,
-  accessToken: string
+  accessToken: string,
 ) {
   const response = await manager.patch(
     USER_DIARY_ASSIGNMENT(schoolId, studentId, String(id)),
-    { "homeworkDone": completed, "remark": remark },
+    { homeworkDone: completed, remark: remark },
     undefined,
     {
       headers: {
-        "Authorization": "Bearer " + accessToken
-      }
-    }
-  )
-
+        Authorization: "Bearer " + accessToken,
+      },
+    },
+  );
 }

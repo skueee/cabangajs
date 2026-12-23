@@ -1,9 +1,15 @@
-import { AuthRefresh } from "../routes/Auth"
-import { GetAssignmentsList } from "../routes/Diary"
-import { GetRemarksList } from "../routes/Remarks"
-import { Attribution } from "./Attribution"
-import { GetSchedules, GetPublicMessage, GetSchool, GetSchoolSettings, GetSchoolHolidays } from "../routes/School"
-import { GetLessons, GetProfiles } from "../routes/User"
+import { AuthRefresh } from "../routes/Auth";
+import { GetAssignmentsList } from "../routes/Diary";
+import { GetRemarksList } from "../routes/Remarks";
+import { Attribution } from "./Attribution";
+import {
+  GetSchedules,
+  GetPublicMessage,
+  GetSchool,
+  GetSchoolSettings,
+  GetSchoolHolidays,
+} from "../routes/School";
+import { GetLessons, GetProfiles } from "../routes/User";
 
 /**
  * The main class
@@ -22,15 +28,18 @@ export class Cabanga {
     public refreshToken: string,
     public refreshURL: string,
     public userId: string,
-    public schoolId: string
-  ) { }
+    public schoolId: string,
+  ) {}
 
   /**
    * Create a Cabanga oject from a refresh token
    */
   static async fromRefreshToken(refreshToken: string) {
-    const tokens = await AuthRefresh("https://login.scolares.be/auth/realms/horizon/protocol/openid-connect/token", refreshToken)
-    const user = (await GetProfiles(tokens.access_token))[0]
+    const tokens = await AuthRefresh(
+      "https://login.scolares.be/auth/realms/horizon/protocol/openid-connect/token",
+      refreshToken,
+    );
+    const user = (await GetProfiles(tokens.access_token))[0];
 
     return new Cabanga(
       tokens.access_token,
@@ -39,7 +48,7 @@ export class Cabanga {
       "https://login.scolares.be/auth/realms/horizon/protocol/openid-connect/token",
       user.id.toString(),
       user.schoolId,
-    )
+    );
   }
 
   /**
@@ -49,16 +58,16 @@ export class Cabanga {
    */
   async refreshAccessToken(): Promise<boolean> {
     if (!this.refreshToken) {
-      throw new Error("No refresh token available. Please authenticate again.")
+      throw new Error("No refresh token available. Please authenticate again.");
     }
     if (Date.now() >= this.accessTokenExpiration) {
-      const response = await AuthRefresh(this.refreshURL, this.refreshToken)
-      this.accessToken = response.access_token
-      this.refreshToken = response.refresh_token
-      this.accessTokenExpiration = Date.now() + response.expires_in * 1000
-      return true
+      const response = await AuthRefresh(this.refreshURL, this.refreshToken);
+      this.accessToken = response.access_token;
+      this.refreshToken = response.refresh_token;
+      this.accessTokenExpiration = Date.now() + response.expires_in * 1000;
+      return true;
     }
-    return false
+    return false;
   }
 
   // Diary related
@@ -70,8 +79,14 @@ export class Cabanga {
    * @returns
    */
   async getAssignments(from: string, to: string) {
-    await this.refreshAccessToken()
-    return await GetAssignmentsList(this.schoolId, this.userId, this.accessToken, from, to)
+    await this.refreshAccessToken();
+    return await GetAssignmentsList(
+      this.schoolId,
+      this.userId,
+      this.accessToken,
+      from,
+      to,
+    );
   }
 
   /**
@@ -82,50 +97,59 @@ export class Cabanga {
    * @param remark - A note for the attribution
    * @returns the updated version of itself
    */
-  async setAssignmentData(attribution: Attribution, completed: boolean | undefined = undefined, remark: string | undefined = undefined) {
-    await this.refreshAccessToken()
-    return await attribution.setData(completed, remark, this.accessToken)
+  async setAssignmentData(
+    attribution: Attribution,
+    completed: boolean | undefined = undefined,
+    remark: string | undefined = undefined,
+  ) {
+    await this.refreshAccessToken();
+    return await attribution.setData(completed, remark, this.accessToken);
   }
 
   // Remarks related
 
   async getRemarksList(year: number) {
-    await this.refreshAccessToken()
-    return await GetRemarksList(this.schoolId, this.userId, this.accessToken, year)
+    await this.refreshAccessToken();
+    return await GetRemarksList(
+      this.schoolId,
+      this.userId,
+      this.accessToken,
+      year,
+    );
   }
 
   // School related
 
   async getSchedules(year: number) {
-    await this.refreshAccessToken()
-    return await GetSchedules(this.schoolId, this.accessToken, year)
+    await this.refreshAccessToken();
+    return await GetSchedules(this.schoolId, this.accessToken, year);
   }
 
   async getPublicMessage() {
-    await this.refreshAccessToken()
-    return await GetPublicMessage(this.schoolId, this.accessToken)
+    await this.refreshAccessToken();
+    return await GetPublicMessage(this.schoolId, this.accessToken);
   }
 
   async getSchool() {
-    await this.refreshAccessToken()
-    return await GetSchool(this.schoolId, this.accessToken)
+    await this.refreshAccessToken();
+    return await GetSchool(this.schoolId, this.accessToken);
   }
 
   async getSchoolSettings() {
-    await this.refreshAccessToken()
-    return await GetSchoolSettings(this.schoolId, this.accessToken)
+    await this.refreshAccessToken();
+    return await GetSchoolSettings(this.schoolId, this.accessToken);
   }
 
   async getSchoolHolidays(year: number) {
-    await this.refreshAccessToken()
-    return await GetSchoolHolidays(this.schoolId, this.accessToken, year)
+    await this.refreshAccessToken();
+    return await GetSchoolHolidays(this.schoolId, this.accessToken, year);
   }
 
   // User related
 
   async getLessons(year: number) {
-    await this.refreshAccessToken()
-    return await GetLessons(this.schoolId, this.userId, this.accessToken, year)
+    await this.refreshAccessToken();
+    return await GetLessons(this.schoolId, this.userId, this.accessToken, year);
   }
 
   /**
@@ -134,7 +158,7 @@ export class Cabanga {
    * @returns
    */
   async getUsers() {
-    await this.refreshAccessToken()
-    return await GetProfiles(this.accessToken)
+    await this.refreshAccessToken();
+    return await GetProfiles(this.accessToken);
   }
 }

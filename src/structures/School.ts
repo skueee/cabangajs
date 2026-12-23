@@ -102,9 +102,7 @@ export class SchoolDegree {
    *
    * @param name - The name of the degree
    */
-  constructor(
-    public name: string,
-  ) {}
+  constructor(public name: string) {}
 }
 
 /**

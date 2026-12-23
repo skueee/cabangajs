@@ -1,4 +1,4 @@
-import { SetAssignmentStates } from "../routes/Diary"
+import { SetAssignmentStates } from "../routes/Diary";
 
 /**
  * Represents a diary entry. It can include an homework and a lesson subject if the teacher added them.
@@ -27,8 +27,8 @@ export class Attribution {
     public homework: string | null = null,
     public remark: string | null = null,
     public studentId: string,
-    public schoolId: string
-  ) { }
+    public schoolId: string,
+  ) {}
 
   /**
    * Sets an assignment data
@@ -37,14 +37,21 @@ export class Attribution {
    * @param remark - Optional; updates assignment remark to the value specified, or let it as it is
    */
   async setData(completed?: boolean, remark?: string, accessToken: string) {
-    const completedState = completed ?? this.done
-    const remarkState = remark ?? this.remark ?? ""
-    const body = { "homeworkDone": completedState, "remark": remarkState }
-    await SetAssignmentStates(this.id, this.studentId, this.schoolId, completedState, remarkState, accessToken)
+    const completedState = completed ?? this.done;
+    const remarkState = remark ?? this.remark ?? "";
+    const body = { homeworkDone: completedState, remark: remarkState };
+    await SetAssignmentStates(
+      this.id,
+      this.studentId,
+      this.schoolId,
+      completedState,
+      remarkState,
+      accessToken,
+    );
 
-    this.done = completedState
-    this.remark = remarkState
+    this.done = completedState;
+    this.remark = remarkState;
 
-    return this
+    return this;
   }
 }

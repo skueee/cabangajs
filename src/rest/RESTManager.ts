@@ -13,8 +13,8 @@ export class RestManager {
 
     let requestHeaders: Record<string, string> = {
       "User-Agent": "skueee/cabangajs",
-      ...headers
-    }
+      ...headers,
+    };
 
     let requestBody: string | undefined = undefined;
     if (body instanceof URLSearchParams) {
@@ -28,8 +28,8 @@ export class RestManager {
     const response = await fetch(url, {
       method,
       body: requestBody,
-      headers: requestHeaders
-    })
+      headers: requestHeaders,
+    });
 
     const text = await response.text();
     const responseData = text ? JSON.parse(text) : null;
@@ -41,54 +41,72 @@ export class RestManager {
     return responseData as T;
   }
 
-  async delete<T>(path: string, params?: Record<string, any>, options?: RequestOptions): Promise<T> {
-      const urlParams = new URLSearchParams(params).toString();
-      const urlPath = urlParams ? `${path}?${urlParams}` : path;
-      return this.sendRequest<T>({
-          method:  "DELETE",
-          path:    urlPath,
-          headers: options?.headers
-      });
+  async delete<T>(
+    path: string,
+    params?: Record<string, any>,
+    options?: RequestOptions,
+  ): Promise<T> {
+    const urlParams = new URLSearchParams(params).toString();
+    const urlPath = urlParams ? `${path}?${urlParams}` : path;
+    return this.sendRequest<T>({
+      method: "DELETE",
+      path: urlPath,
+      headers: options?.headers,
+    });
   }
 
-  async get<T>(path: string, params?: Record<string, any>, headers?: Record<string, string>): Promise<T> {
-      const urlParams = new URLSearchParams(params).toString();
-      const urlPath = urlParams ? `${path}?${urlParams}` : path;
-      return this.sendRequest<T>({
-          method: "GET",
-          path:   urlPath,
-          headers
-      });
+  async get<T>(
+    path: string,
+    params?: Record<string, any>,
+    headers?: Record<string, string>,
+  ): Promise<T> {
+    const urlParams = new URLSearchParams(params).toString();
+    const urlPath = urlParams ? `${path}?${urlParams}` : path;
+    return this.sendRequest<T>({
+      method: "GET",
+      path: urlPath,
+      headers,
+    });
   }
 
-  async post<T>(path: string, body: any, params?: Record<string, any>, options?: RequestOptions): Promise<T> {
-      const urlParams = new URLSearchParams(params).toString();
-      const urlPath = urlParams ? `${path}?${urlParams}` : path;
-      return this.sendRequest<T>({
-          method:  "POST",
-          path: urlPath,
-          body,
-          headers: options?.headers
-      });
+  async post<T>(
+    path: string,
+    body: any,
+    params?: Record<string, any>,
+    options?: RequestOptions,
+  ): Promise<T> {
+    const urlParams = new URLSearchParams(params).toString();
+    const urlPath = urlParams ? `${path}?${urlParams}` : path;
+    return this.sendRequest<T>({
+      method: "POST",
+      path: urlPath,
+      body,
+      headers: options?.headers,
+    });
   }
 
   async put<T>(path: string, body: any, options?: RequestOptions): Promise<T> {
-      return this.sendRequest<T>({
-          method:  "PUT",
-          path,
-          body,
-          headers: options?.headers
-      });
+    return this.sendRequest<T>({
+      method: "PUT",
+      path,
+      body,
+      headers: options?.headers,
+    });
   }
 
-  async patch<T>(path: string, body: any, params?: Record<string, any>, options?: RequestOptions): Promise<T> {
-      const urlParams = new URLSearchParams(params).toString();
-      const urlPath = urlParams ? `${path}?${urlParams}` : path;
-      return this.sendRequest<T>({
-          method:  "PATCH",
-          path: urlPath,
-          body,
-          headers: options?.headers
-      });
+  async patch<T>(
+    path: string,
+    body: any,
+    params?: Record<string, any>,
+    options?: RequestOptions,
+  ): Promise<T> {
+    const urlParams = new URLSearchParams(params).toString();
+    const urlPath = urlParams ? `${path}?${urlParams}` : path;
+    return this.sendRequest<T>({
+      method: "PATCH",
+      path: urlPath,
+      body,
+      headers: options?.headers,
+    });
   }
 }
