@@ -175,3 +175,32 @@ export class SchoolSetting {
     public dateWithinSchoolYear: string | null,
   ) {}
 }
+
+/**
+ * This represents one day of an holiday
+ */
+export class Holiday {
+  /**
+   *
+   * @param id - The ID of the holiday (different for each day)
+   * @param schoolId - The id of the school, may be empty for some reason
+   * @param establishmentFase - The fase of the establishment
+   * @param classId - The type is an assumption, because, i don't have holidays with that
+   * @param date - The day of the holiday
+   * @param description - The name of the holiday
+   * @param am - If it is applicable to the first part of the day
+   * @param pm - If it is applicable to the second part of the day
+   * @param administrationId - The ID of the administration? This is an assumption, I don't have any holidays with that
+   */
+  constructor(
+    public id: string,
+    public schoolId: string | null,
+    public establishmentFase: null | number,
+    public classId: null | any,
+    public date: string,
+    public description: string | null,
+    public am: boolean,
+    public pm: boolean,
+    public administrationId: null | any,
+  ) {}
+}
