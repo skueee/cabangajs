@@ -97,8 +97,8 @@ export class Cabanga {
     return await GetSchoolSettings(this.schoolId, this.accessToken)
   }
 
-  async getSchoolHolidays() {
+  async getSchoolHolidays(year: number) {
     await this.refreshAccessToken()
-    return await GetSchoolHolidays(this.schoolId, this.accessToken)
+    return await GetSchoolHolidays(this.schoolId, this.accessToken, year)
   }
 }

@@ -17,6 +17,7 @@ export const SCHOOL_SCHEDULES = (schoolId: string, year: string) => SCHOOL(schoo
 export const SCHOOL_PUBLIC_MESSAGE = (schoolId: string) => SCHOOL(schoolId) + "publicMessage"
 export const SCHOOL_SETTINGS = (schoolId: string) => SCHOOL(schoolId) + "settings"
 export const SCHOOL_HOLIDAYS = (schoolId: string) => SCHOOL(schoolId) + "holidays"
+export const SCHOOL_INFOS = (schoolId: string) => "schools/" + schoolId
 
 // Agenda related
 export const SCHOOL_ACTIVITIES = (schoolId: string) => SCHOOL(schoolId) + "agenda/activities"
