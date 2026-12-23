@@ -26,6 +26,23 @@ export class Cabanga {
   ) { }
 
   /**
+   * Create a Cabanga oject from a refresh token
+   */
+  static async fromRefreshToken(refreshToken: string) {
+    const tokens = await AuthRefresh("https://login.scolares.be/auth/realms/horizon/protocol/openid-connect/token", refreshToken)
+    const user = (await GetProfiles(tokens.access_token))[0]
+
+    return new Cabanga(
+      tokens.access_token,
+      Date.now() + tokens.expires_in * 1000,
+      tokens.refresh_token,
+      "https://login.scolares.be/auth/realms/horizon/protocol/openid-connect/token",
+      user.id.toString(),
+      user.schoolId,
+    )
+  }
+
+  /**
    * Called when needing to refresh the access token
    *
    * @returns If it succeeded
