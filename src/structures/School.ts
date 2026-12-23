@@ -151,3 +151,27 @@ export class SchoolSection {
     public name: string,
   ) {}
 }
+
+/**
+ * The way the Cabanga stores settings about the school
+ */
+export class SchoolSetting {
+  /**
+   *
+   * @param key The setting
+   * @param type The type of the setting. It defines which value you should watch for:
+   * - If it is `"TOGGLE"`, then `enabled` will contain the value
+   * - If it is `"NUMBER"`, then `numbericValue` will contain the value
+   * - If it is `"DATE_WITHIN_SCHOOL_YEAR"`, then `dateWithinSchoolYear` will contain the value
+   * @param enabled If the param is a `TOGGLE`, this will change
+   * @param numericValue If the param is a `NUMBER`, this will change
+   * @param dateWithinSchoolYear If the param is a `DATE_WITHIN_SCHOOL_YEAR`, this will change
+   */
+  constructor(
+    public key: string,
+    public type: "TOGGLE" | "NUMBER" | "DATE_WITHIN_SCHOOL_YEAR",
+    public enabled: booolean | null,
+    public numericValue: number | null,
+    public dateWithinSchoolYear: string | null,
+  ) {}
+}
