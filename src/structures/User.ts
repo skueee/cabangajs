@@ -8,11 +8,11 @@ export class Lesson {
    * @param teachers - An array with the teachers giving this lesson to the student
    */
   constructor(
-    attributionId: number,
-    year: number,
-    lessonName: string,
-    lessonHours: number,
-    teachers: Teacher[],
+    public attributionId: number,
+    public year: number,
+    public lessonName: string,
+    public lessonHours: number,
+    public teachers: Teacher[],
   ) {}
 }
 
@@ -25,9 +25,9 @@ export class Teacher {
    * @param teacherEmail - The email of the teacher
    */
   constructor(
-    teacherId: number,
-    teacherFirstName: string,
-    teacherLastName: string,
-    teacherEmail: string,
+    public teacherId: number,
+    public teacherFirstName: string,
+    public teacherLastName: string,
+    public teacherEmail: string,
   ) {}
 }
