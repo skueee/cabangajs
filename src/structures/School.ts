@@ -1,4 +1,4 @@
-// TODO: add SchoolSettings and Holidays
+// TODO: add Holidays
 
 /**
  * A schedule is a little stucture containing a period of an hourtable and a label for it
