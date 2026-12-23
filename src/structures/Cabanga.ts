@@ -8,7 +8,7 @@ import { GetSchedules, GetPublicMessage, GetSchool, GetSchoolSettings, GetSchool
  * The main class
  *
  * @param accessToken - The access token to access the info. If you set it to "", and set `accessTokenExpiration` to 0, it will update.
- * @param accessTokenExpiration - The time left before needing to update the accessToken.
+ * @param accessTokenExpiration - The epoch at which the token expires.
  * @param refreshToken - The refresh token, to get a new access token.
  * @param refreshURL - The URL to call to get a new token
  * @param userId - The id of the student
