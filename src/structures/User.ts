@@ -31,3 +31,31 @@ export class Teacher {
     public teacherEmail: string,
   ) {}
 }
+
+export class Profile {
+  /**
+   *
+   * @param cabangaLite - Wether the student is in a Cabanga Lite instance?
+   * @param firstName - The first name of the student
+   * @param id - The id of the student
+   * @param lastName - The last name of the student
+   * @param parent - Wether it is a parent
+   * @param schoolId - The ID of the school
+   * @param schoolName - The name of the school
+   * @param staffMember - Wether it is a staff member
+   * @param student - Wether it is a student
+   * @param type - The type of the account (ex: "STUDENT")
+   */
+  constructor(
+    public cabangaLite: boolan,
+    public firstName: string,
+    public id: number,
+    public lastName: string,
+    public parent: boolean,
+    public schoolId: string,
+    public schoolName: string,
+    public staffMember: boolean,
+    public student: boolean,
+    public type: string,
+  ) {}
+}
