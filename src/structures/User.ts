@@ -47,7 +47,7 @@ export class Profile {
    * @param type - The type of the account (ex: "STUDENT")
    */
   constructor(
-    public cabangaLite: boolan,
+    public cabangaLite: boolean,
     public firstName: string,
     public id: number,
     public lastName: string,
