@@ -62,10 +62,11 @@ export class Cabanga {
    * @param attribution - An attribution (got with `getAssignments()`) to change the data of
    * @param completed - If the attribution is completed
    * @param remark - A note for the attribution
+   * @returns the updated version of itself
    */
   async setAssignmentData(attribution: Attribution, completed: boolean | undefined = undefined, remark: string | undefined = undefined) {
     await this.refreshAccessToken()
-    attribution.setData(completed, remark, this.accessToken)
+    return await attribution.setData(completed, remark, this.accessToken)
   }
 
   // Remarks related

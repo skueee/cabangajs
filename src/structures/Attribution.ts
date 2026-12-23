@@ -41,5 +41,10 @@ export class Attribution {
     const remarkState = remark ?? this.remark ?? ""
     const body = { "homeworkDone": completedState, "remark": remarkState }
     await SetAssignmentStates(this.id, this.studentId, this.schoolId, completedState, remarkState, accessToken)
+
+    this.done = completedState
+    this.remark = remarkState
+
+    return this
   }
 }
