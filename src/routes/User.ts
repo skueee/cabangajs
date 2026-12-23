@@ -9,5 +9,5 @@ export async function GetLessons(schoolId: string, userId: string, accessToken: 
 }
 
 export async function GetProfiles(accessToken: string) {
-  return await manager.get<Profile[]>(USER_PROFILE(), undefined, { "Authorization": "bearer" + accessToken })
+  return await manager.get<Profile[]>(USER_PROFILE(), undefined, { "Authorization": "bearer " + accessToken })
 }
