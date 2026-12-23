@@ -1,4 +1,4 @@
-// TODO: finish School, add SchoolSettings and Holidays
+// TODO: add SchoolSettings and Holidays
 
 /**
  * A schedule is a little stucture containing a period of an hourtable and a label for it
@@ -13,8 +13,30 @@ export class Schedule {
   ) {}
 }
 
-// TODO: document all of this and related functions
 export class School {
+  /**
+   *
+   * @param activeSchoolYear - The actual school year
+   * @param address - The address of the schoo
+   * @param administrationAttendanceAPIIntegrationEnabled
+   * @param cabangaLite - If the school uses Cabanga Lite
+   * @param classes - An array of all the classes
+   * @param degrees - An array of all the degrees
+   * @param educationAuthority - Infos about the education authority of the school
+   * @param elementarySchool - If the school is an elementay school
+   * @param followFWBHolidays - If the school follows holydays of the fédération Wallonie-Bruxelle
+   * @param googleIntegration - If the school has the Google integration
+   * @param id - The id of the school (useful in requests that ask for schoolId)
+   * @param logoLink - The link to the logo
+   * @param microsoftIntegration - If the school has the Microsoft integration
+   * @param name - The name of the school
+   * @param schoolEstablishments - Establishments associated with the school
+   * @param sections - A list of the sections
+   * @param smsCommunicationDisabled - If sms communications are disabled
+   * @param staffMemberHorizonSynchronizationEnabled - If Horizon sync is enabled for the staff member
+   * @param studentHorizonImportCompleted - idk
+   * @param studentHorizonSynchronizationEnabled - If Horizon sync is enabled for the students
+   */
   constructor(
     public activeSchoolYear: number,
     public address: SchoolAddress,
@@ -40,6 +62,15 @@ export class School {
 }
 
 export class SchoolAddress {
+  /**
+   *
+   * @param city - The city of the school
+   * @param street - The street of the school
+   * @param houseNumber - The number of the school in the street
+   * @param boxNumber - The box number of the school (if applicable)
+   * @param postalCode - The postal code of the school
+   * @param country - The country of the school
+   */
   constructor(
     public city: string,
     public street: string,
@@ -51,6 +82,14 @@ export class SchoolAddress {
 }
 
 export class SchoolClass {
+  /**
+   *
+   * @param id - The id of the class
+   * @param sectionName - The section associated with the class
+   * @param name - The name of the class
+   * @param active - If the class is curently active
+   * @param fictive - If the class is fictionnal
+   */
   constructor(
     public id: number,
     public sectionName: string,
@@ -61,12 +100,25 @@ export class SchoolClass {
 }
 
 export class SchoolDegree {
+  /**
+   *
+   * @param name - The name of the degree
+   */
   constructor(
     public name: string,
   ) {}
 }
 
+/**
+ * Infos about the education authority
+ */
 export class SchoolEducationAuthority {
+  /**
+   *
+   * @param tenantId - Microsoft tenant ID? In my case, I see 1234 which seems to be a placeholder
+   * @param fase - The FASE number (id assigned by the FWB)
+   * @param name - The name of the education authority
+   */
   constructor(
     public tenantId: number,
     public fase: number,
@@ -75,6 +127,11 @@ export class SchoolEducationAuthority {
 }
 
 export class SchoolEstablishment {
+  /**
+   *
+   * @param fase - The FASE number (id assigned by the FWB)
+   * @param name - The name of the school establishment
+   */
   constructor(
     public fase: number,
     public name: string,
@@ -82,6 +139,12 @@ export class SchoolEstablishment {
 }
 
 export class SchoolSection {
+  /**
+   *
+   * @param active - If the section is active
+   * @param degreeName - The degree containing the section
+   * @param name - The name of the section
+   */
   constructor(
     public active: boolean,
     public degreeName: string,
