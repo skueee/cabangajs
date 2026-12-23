@@ -1,6 +1,6 @@
 import { RestManager } from "../rest/RESTManager";
-import { Schedule, School, SchoolSetting } from "../structures/School";
-import { BASE_URL, SCHOOL_SCHEDULES, SCHOOL_PUBLIC_MESSAGE, SCHOOL, SCHOOL_SETTINGS } from "../rest/endpoints";
+import { Schedule, School, SchoolSetting, Holiday } from "../structures/School";
+import { BASE_URL, SCHOOL_SCHEDULES, SCHOOL_PUBLIC_MESSAGE, SCHOOL, SCHOOL_SETTINGS, SCHOOL_HOLIDAYS } from "../rest/endpoints";
 
 const manager = new RestManager(BASE_URL())
 
@@ -42,4 +42,8 @@ export async function GetSchool(schoolId: string) {
  */
 export async function GetSchoolSettings(schoolId: string) {
   return await manager.get<SchoolSetting[]>(SCHOOL_SETTINGS(schoolId))
+}
+
+export async function GetSchoolHolidays(schoolId: string) {
+  return await manager.get<Holiday[]>(SCHOOL_HOLIDAYS(schoolId))
 }
