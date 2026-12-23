@@ -3,6 +3,7 @@ import { GetAssignmentsList } from "../routes/Diary"
 import { GetRemarksList } from "../routes/Remarks"
 import { Attribution } from "./Attribution"
 import { GetSchedules, GetPublicMessage, GetSchool, GetSchoolSettings, GetSchoolHolidays } from "../routes/School"
+import { GetLessons, GetProfiles } from "../routes/User"
 
 /**
  * The main class
@@ -101,5 +102,22 @@ export class Cabanga {
   async getSchoolHolidays(year: number) {
     await this.refreshAccessToken()
     return await GetSchoolHolidays(this.schoolId, this.accessToken, year)
+  }
+
+  // User related
+
+  async getLessons(year: number) {
+    await this.refreshAccessToken()
+    return await GetLessons(this.schoolId, this.userId, this.accessToken, year)
+  }
+
+  /**
+   * Let you access some infos about the user
+   *
+   * @returns
+   */
+  async getUsers() {
+    await this.refreshAccessToken()
+    return await GetProfiles(this.accessToken)
   }
 }
