@@ -79,26 +79,26 @@ export class Cabanga {
 
   async getSchedules(year: number) {
     await this.refreshAccessToken()
-    return await GetSchedules(this.schoolId, year)
+    return await GetSchedules(this.schoolId, this.accessToken, year)
   }
 
   async getPublicMessage() {
     await this.refreshAccessToken()
-    return await GetPublicMessage(this.schoolId)
+    return await GetPublicMessage(this.schoolId, this.accessToken)
   }
 
   async getSchool() {
     await this.refreshAccessToken()
-    return await GetSchool(this.schoolId)
+    return await GetSchool(this.schoolId, this.accessToken)
   }
 
   async getSchoolSettings() {
     await this.refreshAccessToken()
-    return await GetSchoolSettings(this.schoolId)
+    return await GetSchoolSettings(this.schoolId, this.accessToken)
   }
 
   async getSchoolHolidays() {
     await this.refreshAccessToken()
-    return await GetSchoolHolidays(this.schoolId)
+    return await GetSchoolHolidays(this.schoolId, this.accessToken)
   }
 }

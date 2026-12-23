@@ -7,43 +7,54 @@ const manager = new RestManager(BASE_URL())
 /**
  *
  * @param schoolId - The id of the school
+ * @param accessToken - The login token to access things
  * @param year - The year for which to get the infos
  * @returns
  */
-export async function GetSchedules(schoolId: string, year: number) {
-  return await manager.get<Schedule[]>(SCHOOL_SCHEDULES(schoolId, year.toString()))
+export async function GetSchedules(schoolId: string, accessToken: string, year: number) {
+  return await manager.get<Schedule[]>(SCHOOL_SCHEDULES(schoolId, year.toString()), undefined, { "Authorization": "bearer " + accessToken })
 }
 
 /**
  * Gets the public message (the one shown on the homescreen)
  *
  * @param schoolId - The id of the school
+ * @param accessToken - The login token to access things
  * @returns
  */
-export async function GetPublicMessage(schoolId: string) {
-  return (await manager.get<{ text: string }>(SCHOOL_PUBLIC_MESSAGE(schoolId))).text
+export async function GetPublicMessage(schoolId: string, accessToken: string) {
+  return (await manager.get<{ text: string }>(SCHOOL_PUBLIC_MESSAGE(schoolId)), undefined, { "Authorization": "bearer " + accessToken }).text
 }
 
 /**
  * Gets infos about the school
  *
  * @param schoolId - The id of the school
+ * @param accessToken - The login token to access things
  * @returns
  */
-export async function GetSchool(schoolId: string) {
-  return await manager.get<School>(SCHOOL(schoolId))
+export async function GetSchool(schoolId: string, accessToken: string) {
+  return await manager.get<School>(SCHOOL(schoolId), undefined, { "Authorization": "bearer " + accessToken })
 }
 
 /**
  * Gets the school settings
  *
  * @param schoolId - The id of the school
+ * @param accessToken - The login token to access things
  * @returns
  */
-export async function GetSchoolSettings(schoolId: string) {
-  return await manager.get<SchoolSetting[]>(SCHOOL_SETTINGS(schoolId))
+export async function GetSchoolSettings(schoolId: string, accessToken: string) {
+  return await manager.get<SchoolSetting[]>(SCHOOL_SETTINGS(schoolId), undefined, { "Authorization": "bearer " + accessToken })
 }
 
-export async function GetSchoolHolidays(schoolId: string) {
-  return await manager.get<Holiday[]>(SCHOOL_HOLIDAYS(schoolId))
+/**
+ * Gets the school holidays
+ *
+ * @param schoolId - The id of the school
+ * @param accessToken - The login token to access things
+ * @returns
+ */
+export async function GetSchoolHolidays(schoolId: string, accessToken: string) {
+  return await manager.get<Holiday[]>(SCHOOL_HOLIDAYS(schoolId), undefined, { "Authorization": "bearer " + accessToken })
 }
