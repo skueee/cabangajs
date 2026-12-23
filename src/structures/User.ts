@@ -1,0 +1,33 @@
+export class Lesson {
+  /**
+   *
+   * @param attributionId - The id of the lesson
+   * @param year - The scholar year of the lesson
+   * @param lessonName - The name of the lesson
+   * @param lessonHours - The number of hours of the lesson
+   * @param teachers - An array with the teachers giving this lesson to the student
+   */
+  constructor(
+    attributionId: number,
+    year: number,
+    lessonName: string,
+    lessonHours: number,
+    teachers: Teacher[],
+  ) {}
+}
+
+export class Teacher {
+  /**
+   *
+   * @param teacherId - The ID of the teacher
+   * @param teacherFirstName - The first name of the teacher
+   * @param teacherLastName - The last name of the teacher
+   * @param teacherEmail - The email of the teacher
+   */
+  constructor(
+    teacherId: number,
+    teacherFirstName: string,
+    teacherLastName: string,
+    teacherEmail: string,
+  ) {}
+}
