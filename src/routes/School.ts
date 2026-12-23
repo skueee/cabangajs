@@ -10,8 +10,8 @@ const manager = new RestManager(BASE_URL())
  * @param year - The year for which to get the infos
  * @returns
  */
-export async function GetSchedules(schoolId: string, year: string) {
-  return await manager.get<Schedule[]>(SCHOOL_SCHEDULES(schoolId, year))
+export async function GetSchedules(schoolId: string, year: number) {
+  return await manager.get<Schedule[]>(SCHOOL_SCHEDULES(schoolId, year.toString()))
 }
 
 /**

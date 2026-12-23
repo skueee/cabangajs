@@ -2,6 +2,7 @@ import { AuthRefresh } from "../routes/Auth"
 import { GetAssignmentsList } from "../routes/Diary"
 import { GetRemarksList } from "../routes/Remarks"
 import { Attribution } from "./Attribution"
+import { GetSchedules, GetPublicMessage, GetSchool, GetSchoolSettings, GetSchoolHolidays } from "../routes/School"
 
 /**
  * The main class
@@ -72,5 +73,32 @@ export class Cabanga {
   async getRemarksList(year: number) {
     await this.refreshAccessToken()
     return await GetRemarksList(this.schoolId, this.userId, this.accessToken, year)
+  }
+
+  // School related
+
+  async getSchedules(year: number) {
+    await this.refreshAccessToken()
+    return await GetSchedules(this.schoolId, year)
+  }
+
+  async getPublicMessage() {
+    await this.refreshAccessToken()
+    return await GetPublicMessage(this.schoolId)
+  }
+
+  async getSchool() {
+    await this.refreshAccessToken()
+    return await GetSchool(this.schoolId)
+  }
+
+  async getSchoolSettings() {
+    await this.refreshAccessToken()
+    return await GetSchoolSettings(this.schoolId)
+  }
+
+  async getSchoolHolidays() {
+    await this.refreshAccessToken()
+    return await GetSchoolHolidays(this.schoolId)
   }
 }
