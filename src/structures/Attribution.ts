@@ -39,7 +39,6 @@ export class Attribution {
   async setData(completed?: boolean, remark?: string, accessToken: string) {
     const completedState = completed ?? this.done;
     const remarkState = remark ?? this.remark ?? "";
-    const body = { homeworkDone: completedState, remark: remarkState };
     await SetAssignmentStates(
       this.id,
       this.studentId,

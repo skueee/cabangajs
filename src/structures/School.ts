@@ -192,11 +192,11 @@ export class Holiday {
     public id: string,
     public schoolId: string | null,
     public establishmentFase: null | number,
-    public classId: null | any,
+    public classId: null | any, // eslint-disable-line @typescript-eslint/no-explicit-any
     public date: string,
     public description: string | null,
     public am: boolean,
     public pm: boolean,
-    public administrationId: null | any,
+    public administrationId: null | any, // eslint-disable-line @typescript-eslint/no-explicit-any
   ) {}
 }

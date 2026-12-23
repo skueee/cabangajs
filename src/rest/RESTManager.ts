@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { RequestOptions } from "../types/RequestHandler";
 
 export class RestManager {
@@ -11,7 +13,7 @@ export class RestManager {
     const { method, path, body, headers } = options;
     const url = `${this.baseURL}/${path}`;
 
-    let requestHeaders: Record<string, string> = {
+    const requestHeaders: Record<string, string> = {
       "User-Agent": "skueee/cabangajs",
       ...headers,
     };

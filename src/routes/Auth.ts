@@ -1,5 +1,4 @@
 import { RestManager } from "../rest/RESTManager";
-import { BASE_URL } from "../rest/endpoints";
 import { extractBaseUrl } from "../utils/URL";
 import { TokenResponse } from "../types/Auth";
 

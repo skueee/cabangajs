@@ -21,14 +21,14 @@ export async function GetAssignmentsList(
   from: string,
   to: string,
 ) {
-  const response = await manager.get<any[]>(
+  const response = await manager.get<any[]>( // eslint-disable-line @typescript-eslint/no-explicit-any
     USER_DIARY(schoolId, studentId),
     { from: from, to: to },
     { Authorization: "bearer " + accessToken },
   );
 
   const attributions: Attribution[] = response.map(
-    (item: any) =>
+    (item) =>
       new Attribution(
         item.id,
         item.date,
@@ -64,7 +64,7 @@ export async function SetAssignmentStates(
   remark: string,
   accessToken: string,
 ) {
-  const response = await manager.patch(
+  return await manager.patch(
     USER_DIARY_ASSIGNMENT(schoolId, studentId, String(id)),
     { homeworkDone: completed, remark: remark },
     undefined,
