@@ -170,7 +170,7 @@ export class SchoolSetting {
   constructor(
     public key: string,
     public type: "TOGGLE" | "NUMBER" | "DATE_WITHIN_SCHOOL_YEAR",
-    public enabled: booolean | null,
+    public enabled: boolean | null,
     public numericValue: number | null,
     public dateWithinSchoolYear: string | null,
   ) {}
