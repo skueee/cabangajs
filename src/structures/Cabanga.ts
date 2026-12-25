@@ -105,7 +105,7 @@ export class Cabanga {
     remark: string | undefined = undefined,
   ) {
     await this.refreshAccessToken();
-    return await attribution.setData(completed, remark, this.accessToken);
+    return await attribution.setData(this.accessToken, completed, remark);
   }
 
   // Remarks related
@@ -167,14 +167,24 @@ export class Cabanga {
   // Evaluations related
 
   async getEvaluations(year: number) {
-    await this.refreshAccessToken()
-    return await GetEvaluations(this.schoolId, this.userId, this.accessToken, year)
+    await this.refreshAccessToken();
+    return await GetEvaluations(
+      this.schoolId,
+      this.userId,
+      this.accessToken,
+      year,
+    );
   }
 
   // Absences related
 
   async getAbsences(year: number) {
-    await this.refreshAccessToken()
-    return await GetAbsences(this.schoolId, this.userId, this.accessToken, year)
+    await this.refreshAccessToken();
+    return await GetAbsences(
+      this.schoolId,
+      this.userId,
+      this.accessToken,
+      year,
+    );
   }
 }

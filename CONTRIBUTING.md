@@ -11,11 +11,14 @@ You need npm installed for this.
 ### Setting up
 
 1. Clone and get into the dir
+
 ```
 git clone https://github.com/skueee/cabangajs/
 cd cabangajs
 ```
+
 2. Install
+
 ```
 npm install
 ```
