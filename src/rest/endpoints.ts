@@ -41,7 +41,7 @@ export const USER_PROFILE = () => "profiles";
 
 // Grades related
 export const USER_EVALUTATIONS = (schoolId: string, userId: string) =>
-  SCHOOL(schoolId) + USER(userId) + "evalutations";
+  SCHOOL(schoolId) + USER(userId) + "evaluations";
 
 // Remarks related
 export const USER_REMARKS = (schoolId: string, userId: string) =>

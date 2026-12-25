@@ -10,6 +10,7 @@ import {
   GetSchoolHolidays,
 } from "../routes/School";
 import { GetLessons, GetProfiles } from "../routes/User";
+import { GetEvaluations } from "../routes/Evaluations";
 
 /**
  * The main class
@@ -160,5 +161,12 @@ export class Cabanga {
   async getUsers() {
     await this.refreshAccessToken();
     return await GetProfiles(this.accessToken);
+  }
+
+  // Evaluations related
+
+  async getEvaluations(year: number) {
+    await this.refreshAccessToken()
+    return await GetEvaluations(this.schoolId, this.userId, this.accessToken, year)
   }
 }
