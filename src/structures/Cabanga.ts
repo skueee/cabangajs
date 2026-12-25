@@ -11,6 +11,7 @@ import {
 } from "../routes/School";
 import { GetLessons, GetProfiles } from "../routes/User";
 import { GetEvaluations } from "../routes/Evaluations";
+import { GetAbsences } from "../routes/Absences";
 
 /**
  * The main class
@@ -168,5 +169,12 @@ export class Cabanga {
   async getEvaluations(year: number) {
     await this.refreshAccessToken()
     return await GetEvaluations(this.schoolId, this.userId, this.accessToken, year)
+  }
+
+  // Absences related
+
+  async getAbsences(year: number) {
+    await this.refreshAccessToken()
+    return await GetAbsences(this.schoolId, this.userId, this.accessToken, year)
   }
 }
