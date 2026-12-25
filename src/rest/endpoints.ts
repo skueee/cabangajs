@@ -1,4 +1,4 @@
-export const BASE_URL = () => "https://api.scolares.be/cabanga/api/";
+export const BASE_URL = () => "https://api.scolares.be/cabanga/api";
 
 // Common things
 export const SCHOOL = (schoolId: string) => "schools/" + schoolId + "/";
