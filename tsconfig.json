@@ -1,8 +1,14 @@
 {
   "compilerOptions": {
-    "target": "es2022",
+    "target": "es2020",
+    "lib": ["es2020", "dom"],
     "module": "esnext",
     "moduleResolution": "bundler",
-    "strict": true
-  }
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "types": []
+  },
+  "include": ["src"]
 }
