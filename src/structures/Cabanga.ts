@@ -97,7 +97,9 @@ export class Cabanga {
    * @returns
    */
   async getAssignments(from: string, to: string) {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await GetAssignmentsList(
       this.schoolId,
       this.userId,
@@ -120,14 +122,18 @@ export class Cabanga {
     completed: boolean | undefined = undefined,
     remark: string | undefined = undefined,
   ) {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await attribution.setData(this.accessToken, completed, remark);
   }
 
   // Remarks related
 
   async getRemarksList(year: number) {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await GetRemarksList(
       this.schoolId,
       this.userId,
@@ -139,34 +145,46 @@ export class Cabanga {
   // School related
 
   async getSchedules(year: number) {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await GetSchedules(this.schoolId, this.accessToken, year);
   }
 
   async getPublicMessage() {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await GetPublicMessage(this.schoolId, this.accessToken);
   }
 
   async getSchool() {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await GetSchool(this.schoolId, this.accessToken);
   }
 
   async getSchoolSettings() {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await GetSchoolSettings(this.schoolId, this.accessToken);
   }
 
   async getSchoolHolidays(year: number) {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await GetSchoolHolidays(this.schoolId, this.accessToken, year);
   }
 
   // User related
 
   async getLessons(year: number) {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await GetLessons(this.schoolId, this.userId, this.accessToken, year);
   }
 
@@ -176,14 +194,18 @@ export class Cabanga {
    * @returns
    */
   async getUsers() {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await GetProfiles(this.accessToken);
   }
 
   // Evaluations related
 
   async getEvaluations(year: number) {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await GetEvaluations(
       this.schoolId,
       this.userId,
@@ -195,7 +217,9 @@ export class Cabanga {
   // Absences related
 
   async getAbsences(year: number) {
-    await this.refreshAccessToken();
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
     return await GetAbsences(
       this.schoolId,
       this.userId,
