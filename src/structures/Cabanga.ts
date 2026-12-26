@@ -12,6 +12,7 @@ import {
 import { GetLessons, GetProfiles } from "../routes/User";
 import { GetEvaluations } from "../routes/Evaluations";
 import { GetAbsences } from "../routes/Absences";
+import { CabangaOptions, RefreshedTokens } from "../types/Options";
 
 /**
  * The main class
@@ -22,6 +23,7 @@ import { GetAbsences } from "../routes/Absences";
  * @param refreshURL - The URL to call to get a new token
  * @param userId - The id of the student
  * @param schoolId - The id of the student's school
+ * @param options - Additional options
  */
 export class Cabanga {
   constructor(
@@ -31,12 +33,13 @@ export class Cabanga {
     public refreshURL: string,
     public userId: string,
     public schoolId: string,
+    public options?: CabangaOptions,
   ) {}
 
   /**
    * Create a Cabanga oject from a refresh token
    */
-  static async fromRefreshToken(refreshToken: string) {
+  static async fromRefreshToken(refreshToken: string, options?: CabangaOptions) {
     const tokens = await AuthRefresh(
       "https://login.scolares.be/auth/realms/horizon/protocol/openid-connect/token",
       refreshToken,
@@ -50,6 +53,7 @@ export class Cabanga {
       "https://login.scolares.be/auth/realms/horizon/protocol/openid-connect/token",
       user.id.toString(),
       user.schoolId,
+      options,
     );
   }
 
@@ -67,6 +71,11 @@ export class Cabanga {
       this.accessToken = response.access_token;
       this.refreshToken = response.refresh_token;
       this.accessTokenExpiration = Date.now() + response.expires_in * 1000;
+
+      const tokens: RefreshedTokens = {accessToken: response.access_token, refreshToken: response.refresh_token ?? this.refreshToken, expiresAt: this.accessTokenExpiration}
+      if (this.options?.onTokensRefreshed) {
+        await this.options.onTokensRefreshed?.(tokens)
+      }
       return true;
     }
     return false;
