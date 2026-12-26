@@ -1,5 +1,6 @@
 export interface CabangaOptions {
   onTokensRefreshed?: (tokens: RefreshedTokens) => void | Promise<void>;
+  notRefreshBeforeEachRequest?: boolean;
 }
 
 export interface RefreshedTokens {
