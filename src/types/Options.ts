@@ -1,5 +1,5 @@
 export interface CabangaOptions {
-  onTokensRefreshed?: (tokens: RefreshedTokens) => void | Promise<void>
+  onTokensRefreshed?: (tokens: RefreshedTokens) => void | Promise<void>;
 }
 
 export interface RefreshedTokens {

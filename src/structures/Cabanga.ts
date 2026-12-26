@@ -39,7 +39,10 @@ export class Cabanga {
   /**
    * Create a Cabanga oject from a refresh token
    */
-  static async fromRefreshToken(refreshToken: string, options?: CabangaOptions) {
+  static async fromRefreshToken(
+    refreshToken: string,
+    options?: CabangaOptions,
+  ) {
     const tokens = await AuthRefresh(
       "https://login.scolares.be/auth/realms/horizon/protocol/openid-connect/token",
       refreshToken,
@@ -72,9 +75,13 @@ export class Cabanga {
       this.refreshToken = response.refresh_token;
       this.accessTokenExpiration = Date.now() + response.expires_in * 1000;
 
-      const tokens: RefreshedTokens = {accessToken: response.access_token, refreshToken: response.refresh_token ?? this.refreshToken, expiresAt: this.accessTokenExpiration}
+      const tokens: RefreshedTokens = {
+        accessToken: response.access_token,
+        refreshToken: response.refresh_token ?? this.refreshToken,
+        expiresAt: this.accessTokenExpiration,
+      };
       if (this.options?.onTokensRefreshed) {
-        await this.options.onTokensRefreshed?.(tokens)
+        await this.options.onTokensRefreshed?.(tokens);
       }
       return true;
     }
