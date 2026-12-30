@@ -9,7 +9,7 @@ export class RestManager {
 
   constructor(baseURL: string, userAgent?: string) {
     this.baseURL = baseURL;
-    this.defaultUserAgent = userAgent ?? `cabangajs/${VERSION} (me@skue.dev)`
+    this.defaultUserAgent = userAgent ?? `cabangajs/${VERSION} (me@skue.dev)`;
   }
 
   private async sendRequest<T>(options: RequestOptions): Promise<T> {
