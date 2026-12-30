@@ -13,6 +13,8 @@ import { GetLessons, GetProfiles } from "../routes/User";
 import { GetEvaluations } from "../routes/Evaluations";
 import { GetAbsences } from "../routes/Absences";
 import { CabangaOptions, RefreshedTokens } from "../types/Options";
+import { RestManager } from "../rest/RESTManager";
+import { BASE_URL } from "../rest/endpoints";
 
 /**
  * The main class
@@ -34,7 +36,9 @@ export class Cabanga {
     public userId: string,
     public schoolId: string,
     public options?: CabangaOptions,
-  ) {}
+  ) {
+    this.manager = new RestManager(BASE_URL())
+  }
 
   /**
    * Create a Cabanga oject from a refresh token
