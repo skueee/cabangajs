@@ -50,3 +50,7 @@ If you believe they are available for your account, open an issue so I can send 
 ### Testing
 
 You can test the endpoints with your account, and open issues if there is anything that should be changed!
+
+## Ressources
+
+I'm still documenting the API, but you can see the docs on their server (someone fill prolly get fired if they find out /j): https://api.scolares.be/cabanga/v3/api-docs
