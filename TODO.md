@@ -19,7 +19,6 @@ What I want to do next :)
 
 - Reports support
 - Better error handling
-- Custom user-agent
 - More customization
 - More beta-testing
 - Docs
