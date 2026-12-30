@@ -10,11 +10,11 @@ export class RestManager {
   }
 
   private async sendRequest<T>(options: RequestOptions): Promise<T> {
-    const { method, path, body, headers } = options;
+    const { method, path, body, headers, userAgent } = options;
     const url = `${this.baseURL}/${path}`;
 
     const requestHeaders: Record<string, string> = {
-      "User-Agent": "skueee/cabangajs",
+      "User-Agent": userAgent ?? "skueee/cabangajs",
       ...headers,
     };
 
