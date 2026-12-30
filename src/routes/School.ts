@@ -1,7 +1,6 @@
 import { RestManager } from "../rest/RESTManager";
 import { Schedule, School, SchoolSetting, Holiday } from "../structures/School";
 import {
-  BASE_URL,
   SCHOOL_SCHEDULES,
   SCHOOL_PUBLIC_MESSAGE,
   SCHOOL_INFOS,
@@ -9,18 +8,18 @@ import {
   SCHOOL_HOLIDAYS,
 } from "../rest/endpoints";
 
-const manager = new RestManager(BASE_URL());
-
 /**
  *
  * @param schoolId - The id of the school
  * @param accessToken - The login token to access things
+ * @param manager - The RestManager to execute request
  * @param year - The year for which to get the infos
  * @returns
  */
 export async function GetSchedules(
   schoolId: string,
   accessToken: string,
+  manager: RestManager,
   year: number,
 ) {
   return await manager.get<Schedule[]>(
@@ -35,9 +34,14 @@ export async function GetSchedules(
  *
  * @param schoolId - The id of the school
  * @param accessToken - The login token to access things
+ * @param manager - The RestManager to execute request
  * @returns
  */
-export async function GetPublicMessage(schoolId: string, accessToken: string) {
+export async function GetPublicMessage(
+  schoolId: string,
+  accessToken: string,
+  manager: RestManager,
+) {
   return (
     await manager.get<{ text: string }>(
       SCHOOL_PUBLIC_MESSAGE(schoolId),
@@ -52,9 +56,14 @@ export async function GetPublicMessage(schoolId: string, accessToken: string) {
  *
  * @param schoolId - The id of the school
  * @param accessToken - The login token to access things
+ * @param manager - The RestManager to execute request
  * @returns
  */
-export async function GetSchool(schoolId: string, accessToken: string) {
+export async function GetSchool(
+  schoolId: string,
+  accessToken: string,
+  manager: RestManager,
+) {
   return await manager.get<School>(SCHOOL_INFOS(schoolId), undefined, {
     Authorization: "bearer " + accessToken,
   });
@@ -65,9 +74,14 @@ export async function GetSchool(schoolId: string, accessToken: string) {
  *
  * @param schoolId - The id of the school
  * @param accessToken - The login token to access things
+ * @param manager - The RestManager to execute request
  * @returns
  */
-export async function GetSchoolSettings(schoolId: string, accessToken: string) {
+export async function GetSchoolSettings(
+  schoolId: string,
+  accessToken: string,
+  manager: RestManager,
+) {
   return await manager.get<SchoolSetting[]>(
     SCHOOL_SETTINGS(schoolId),
     undefined,
@@ -80,11 +94,13 @@ export async function GetSchoolSettings(schoolId: string, accessToken: string) {
  *
  * @param schoolId - The id of the school
  * @param accessToken - The login token to access things
+ * @param manager - The RestManager to execute request
  * @returns
  */
 export async function GetSchoolHolidays(
   schoolId: string,
   accessToken: string,
+  manager: RestManager,
   year: number,
 ) {
   return await manager.get<Holiday[]>(
