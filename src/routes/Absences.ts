@@ -6,8 +6,8 @@ export async function GetAbsences(
   schoolId: string,
   userId: string,
   accessToken: string,
-  year: number,
   manager: RestManager,
+  year: number,
 ) {
   return await manager.get<Absence[]>(
     USER_ABSENCES(schoolId, userId),
