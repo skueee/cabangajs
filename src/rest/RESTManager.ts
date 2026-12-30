@@ -1,20 +1,23 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import { VERSION } from "../version";
 import { RequestOptions } from "../types/RequestHandler";
 
 export class RestManager {
   private readonly baseURL: string;
+  public defaultUserAgent: string;
 
-  constructor(baseURL: string) {
+  constructor(baseURL: string, userAgent?: string) {
     this.baseURL = baseURL;
+    this.defaultUserAgent = userAgent ?? `cabangajs/${VERSION} (me@skue.dev)`;
   }
 
   private async sendRequest<T>(options: RequestOptions): Promise<T> {
-    const { method, path, body, headers } = options;
+    const { method, path, body, headers, userAgent } = options;
     const url = `${this.baseURL}/${path}`;
 
     const requestHeaders: Record<string, string> = {
-      "User-Agent": "skueee/cabangajs",
+      "User-Agent": userAgent ?? this.defaultUserAgent,
       ...headers,
     };
 

@@ -3,4 +3,5 @@ export interface RequestOptions {
   path?: string;
   body?: unknown;
   headers?: Record<string, string>;
+  userAgent?: string;
 }

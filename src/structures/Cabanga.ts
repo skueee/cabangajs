@@ -39,7 +39,7 @@ export class Cabanga {
     public schoolId: string,
     public options?: CabangaOptions,
   ) {
-    this.manager = new RestManager(BASE_URL());
+    this.manager = new RestManager(BASE_URL(), options?.userAgent);
   }
 
   /**
