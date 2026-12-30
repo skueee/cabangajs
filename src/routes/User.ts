@@ -1,13 +1,12 @@
 import { RestManager } from "../rest/RESTManager";
-import { BASE_URL, USER_ATTRIBUTIONS, USER_PROFILE } from "../rest/endpoints";
+import { USER_ATTRIBUTIONS, USER_PROFILE } from "../rest/endpoints";
 import { Lesson, Profile } from "../structures/User";
-
-const manager = new RestManager(BASE_URL());
 
 export async function GetLessons(
   schoolId: string,
   userId: string,
   accessToken: string,
+  manager: RestManager,
   year: number,
 ) {
   return await manager.get<Lesson[]>(
@@ -17,7 +16,7 @@ export async function GetLessons(
   );
 }
 
-export async function GetProfiles(accessToken: string) {
+export async function GetProfiles(accessToken: string, manager: RestManager) {
   return await manager.get<Profile[]>(USER_PROFILE(), undefined, {
     Authorization: "bearer " + accessToken,
   });
