@@ -37,7 +37,11 @@ export async function GetSchedules(
  * @param manager - The RestManager to execute request
  * @returns
  */
-export async function GetPublicMessage(schoolId: string, accessToken: string, manager: RestManager) {
+export async function GetPublicMessage(
+  schoolId: string,
+  accessToken: string,
+  manager: RestManager,
+) {
   return (
     await manager.get<{ text: string }>(
       SCHOOL_PUBLIC_MESSAGE(schoolId),
@@ -55,7 +59,11 @@ export async function GetPublicMessage(schoolId: string, accessToken: string, ma
  * @param manager - The RestManager to execute request
  * @returns
  */
-export async function GetSchool(schoolId: string, accessToken: string, manager: RestManager) {
+export async function GetSchool(
+  schoolId: string,
+  accessToken: string,
+  manager: RestManager,
+) {
   return await manager.get<School>(SCHOOL_INFOS(schoolId), undefined, {
     Authorization: "bearer " + accessToken,
   });
@@ -69,7 +77,11 @@ export async function GetSchool(schoolId: string, accessToken: string, manager: 
  * @param manager - The RestManager to execute request
  * @returns
  */
-export async function GetSchoolSettings(schoolId: string, accessToken: string, manager: RestManager) {
+export async function GetSchoolSettings(
+  schoolId: string,
+  accessToken: string,
+  manager: RestManager,
+) {
   return await manager.get<SchoolSetting[]>(
     SCHOOL_SETTINGS(schoolId),
     undefined,
