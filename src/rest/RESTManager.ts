@@ -5,9 +5,11 @@ import { RequestOptions } from "../types/RequestHandler";
 
 export class RestManager {
   private readonly baseURL: string;
+  public defaultUserAgent: string;
 
-  constructor(baseURL: string) {
+  constructor(baseURL: string, userAgent?: string) {
     this.baseURL = baseURL;
+    this.defaultUserAgent = userAgent ?? `cabangajs/${VERSION} (me@skue.dev)`
   }
 
   private async sendRequest<T>(options: RequestOptions): Promise<T> {
@@ -15,7 +17,7 @@ export class RestManager {
     const url = `${this.baseURL}/${path}`;
 
     const requestHeaders: Record<string, string> = {
-      "User-Agent": userAgent ?? `cabangajs/${VERSION} (me@skue.dev)`,
+      "User-Agent": userAgent ?? this.defaultUserAgent,
       ...headers,
     };
 
