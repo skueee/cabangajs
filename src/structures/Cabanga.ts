@@ -28,6 +28,8 @@ import { BASE_URL } from "../rest/endpoints";
  * @param options - Additional options
  */
 export class Cabanga {
+  private manager: RestManager;
+
   constructor(
     public accessToken: string,
     protected accessTokenExpiration: number,
@@ -47,11 +49,13 @@ export class Cabanga {
     refreshToken: string,
     options?: CabangaOptions,
   ) {
+    const manager = new RestManager(BASE_URL())
+
     const tokens = await AuthRefresh(
       "https://login.scolares.be/auth/realms/horizon/protocol/openid-connect/token",
       refreshToken,
     );
-    const user = (await GetProfiles(tokens.access_token))[0];
+    const user = (await GetProfiles(tokens.access_token, manager))[0];
 
     return new Cabanga(
       tokens.access_token,
@@ -108,6 +112,7 @@ export class Cabanga {
       this.schoolId,
       this.userId,
       this.accessToken,
+      this.manager,
       from,
       to,
     );
@@ -129,7 +134,7 @@ export class Cabanga {
     if (!this.options?.notRefreshBeforeEachRequest) {
       await this.refreshAccessToken();
     }
-    return await attribution.setData(this.accessToken, completed, remark);
+    return await attribution.setData(this.accessToken, this.manager, completed, remark);
   }
 
   // Remarks related
@@ -142,6 +147,7 @@ export class Cabanga {
       this.schoolId,
       this.userId,
       this.accessToken,
+      this.manager,
       year,
     );
   }
@@ -152,35 +158,35 @@ export class Cabanga {
     if (!this.options?.notRefreshBeforeEachRequest) {
       await this.refreshAccessToken();
     }
-    return await GetSchedules(this.schoolId, this.accessToken, year);
+    return await GetSchedules(this.schoolId, this.accessToken, this.manager, year);
   }
 
   async getPublicMessage() {
     if (!this.options?.notRefreshBeforeEachRequest) {
       await this.refreshAccessToken();
     }
-    return await GetPublicMessage(this.schoolId, this.accessToken);
+    return await GetPublicMessage(this.schoolId, this.accessToken, this.manager);
   }
 
   async getSchool() {
     if (!this.options?.notRefreshBeforeEachRequest) {
       await this.refreshAccessToken();
     }
-    return await GetSchool(this.schoolId, this.accessToken);
+    return await GetSchool(this.schoolId, this.accessToken, this.manager);
   }
 
   async getSchoolSettings() {
     if (!this.options?.notRefreshBeforeEachRequest) {
       await this.refreshAccessToken();
     }
-    return await GetSchoolSettings(this.schoolId, this.accessToken);
+    return await GetSchoolSettings(this.schoolId, this.accessToken, this.manager);
   }
 
   async getSchoolHolidays(year: number) {
     if (!this.options?.notRefreshBeforeEachRequest) {
       await this.refreshAccessToken();
     }
-    return await GetSchoolHolidays(this.schoolId, this.accessToken, year);
+    return await GetSchoolHolidays(this.schoolId, this.accessToken, this.manager, year);
   }
 
   // User related
@@ -189,7 +195,7 @@ export class Cabanga {
     if (!this.options?.notRefreshBeforeEachRequest) {
       await this.refreshAccessToken();
     }
-    return await GetLessons(this.schoolId, this.userId, this.accessToken, year);
+    return await GetLessons(this.schoolId, this.userId, this.accessToken, this.manager, year);
   }
 
   /**
@@ -201,7 +207,7 @@ export class Cabanga {
     if (!this.options?.notRefreshBeforeEachRequest) {
       await this.refreshAccessToken();
     }
-    return await GetProfiles(this.accessToken);
+    return await GetProfiles(this.accessToken, this.manager);
   }
 
   // Evaluations related
@@ -214,6 +220,7 @@ export class Cabanga {
       this.schoolId,
       this.userId,
       this.accessToken,
+      this.manager,
       year,
     );
   }
@@ -228,6 +235,7 @@ export class Cabanga {
       this.schoolId,
       this.userId,
       this.accessToken,
+      this.manager,
       year,
     );
   }

@@ -1,3 +1,4 @@
+import { RestManager } from "../rest/RESTManager";
 import { SetAssignmentStates } from "../routes/Diary";
 
 /**
@@ -36,13 +37,14 @@ export class Attribution {
    * @param completed - Optional; updates assignment completion state to the value specified, or let it as it is
    * @param remark - Optional; updates assignment remark to the value specified, or let it as it is
    */
-  async setData(accessToken: string, completed?: boolean, remark?: string) {
+  async setData(accessToken: string, manager: RestManager, completed?: boolean, remark?: string) {
     const completedState = completed ?? this.done;
     const remarkState = remark ?? this.remark ?? "";
     await SetAssignmentStates(
       this.id,
       this.studentId,
       this.schoolId,
+      manager,
       completedState,
       remarkState,
       accessToken,
