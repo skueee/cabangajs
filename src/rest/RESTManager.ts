@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import { VERSION } from "../version";
 import { RequestOptions } from "../types/RequestHandler";
 
 export class RestManager {
@@ -14,7 +15,7 @@ export class RestManager {
     const url = `${this.baseURL}/${path}`;
 
     const requestHeaders: Record<string, string> = {
-      "User-Agent": userAgent ?? "skueee/cabangajs",
+      "User-Agent": userAgent ?? `cabangajs/${VERSION} (me@skue.dev)`,
       ...headers,
     };
 
