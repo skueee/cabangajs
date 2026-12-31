@@ -30,10 +30,10 @@ export class Schedule {
     public teacherId: string,
     public teacherFirstName: string,
     public teacherLastName: string,
-    public classroomResourceId: null | any,
-    public classroomResourceReference: null | any,
-    public classroomResourceDescription: null | any,
-    public classroomsYearlyReservations: any,
+    public classroomResourceId: null | any, // eslint-disable-line @typescript-eslint/no-explicit-any
+    public classroomResourceReference: null | any, // eslint-disable-line @typescript-eslint/no-explicit-any
+    public classroomResourceDescription: null | any, // eslint-disable-line @typescript-eslint/no-explicit-any
+    public classroomsYearlyReservations: any, // eslint-disable-line @typescript-eslint/no-explicit-any
   ) {}
 }
 

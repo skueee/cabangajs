@@ -1,5 +1,9 @@
 import { RestManager } from "../rest/RESTManager";
-import { USER_ATTRIBUTIONS, USER_PROFILE, USER_SCHEDULE } from "../rest/endpoints";
+import {
+  USER_ATTRIBUTIONS,
+  USER_PROFILE,
+  USER_SCHEDULE,
+} from "../rest/endpoints";
 import { Lesson, Profile, Schedule } from "../structures/User";
 
 export async function GetLessons(
@@ -16,8 +20,17 @@ export async function GetLessons(
   );
 }
 
-export async function GetStudentSchedule(accessToken: string, manager: RestManager, schoolId: string, userId: string) {
-  return await manager.get<Schedule[]>(USER_SCHEDULE(schoolId, userId), undefined, { Authorization: "bearer " + accessToken })
+export async function GetStudentSchedule(
+  accessToken: string,
+  manager: RestManager,
+  schoolId: string,
+  userId: string,
+) {
+  return await manager.get<Schedule[]>(
+    USER_SCHEDULE(schoolId, userId),
+    undefined,
+    { Authorization: "bearer " + accessToken },
+  );
 }
 
 export async function GetProfiles(accessToken: string, manager: RestManager) {

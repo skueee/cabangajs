@@ -38,7 +38,8 @@ export const SCHOOL_ACTIVITIES = (schoolId: string) =>
 export const USER_ATTRIBUTIONS = (schoolId: string, userId: string) =>
   SCHOOL(schoolId) + USER(userId) + "attributions";
 export const USER_PROFILE = () => "profiles";
-export const USER_SCHEDULE = (schoolId, userId) => SCHOOL(schoolId) + "students/" + userId + "/schedule"
+export const USER_SCHEDULE = (schoolId, userId) =>
+  SCHOOL(schoolId) + "students/" + userId + "/schedule";
 
 // Grades related
 export const USER_EVALUTATIONS = (schoolId: string, userId: string) =>

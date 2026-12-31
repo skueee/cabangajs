@@ -243,7 +243,12 @@ export class Cabanga {
     if (!this.options?.notRefreshBeforeEachRequest) {
       await this.refreshAccessToken();
     }
-    return await GetStudentSchedule(this.accessToken, this.manager, this.schoolId, this.userId)
+    return await GetStudentSchedule(
+      this.accessToken,
+      this.manager,
+      this.schoolId,
+      this.userId,
+    );
   }
 
   // Evaluations related
