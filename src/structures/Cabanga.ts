@@ -9,7 +9,7 @@ import {
   GetSchoolSettings,
   GetSchoolHolidays,
 } from "../routes/School";
-import { GetLessons, GetProfiles } from "../routes/User";
+import { GetLessons, GetProfiles, getStudent } from "../routes/User";
 import { GetEvaluations } from "../routes/Evaluations";
 import { GetAbsences } from "../routes/Absences";
 import { CabangaOptions, RefreshedTokens } from "../types/Options";
@@ -237,6 +237,18 @@ export class Cabanga {
       await this.refreshAccessToken();
     }
     return await GetProfiles(this.accessToken, this.manager);
+  }
+
+  /**
+   * An endpoint to get a looot of infos about the current user
+   *
+   * @returns
+   */
+  async getStudent() {
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
+    return await getStudent(this.accessToken, this.manager, this.schoolId, this.userId)
   }
 
   // Evaluations related
