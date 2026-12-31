@@ -4,7 +4,7 @@ import {
   USER_PROFILE,
   USER_SCHEDULE,
 } from "../rest/endpoints";
-import { Lesson, Profile, Schedule } from "../structures/User";
+import { Lesson, Profile, StudentSchedule } from "../structures/User";
 
 export async function GetLessons(
   schoolId: string,
@@ -26,7 +26,7 @@ export async function GetStudentSchedule(
   schoolId: string,
   userId: string,
 ) {
-  return await manager.get<Schedule[]>(
+  return await manager.get<StudentSchedule[]>(
     USER_SCHEDULE(schoolId, userId),
     undefined,
     { Authorization: "bearer " + accessToken },

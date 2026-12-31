@@ -16,7 +16,7 @@ export class Lesson {
   ) {}
 }
 
-export class Schedule {
+export class StudentSchedule {
   constructor(
     public teacherScheduleId: number,
     public schoolId: string,
