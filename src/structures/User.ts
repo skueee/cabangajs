@@ -18,6 +18,27 @@ export class Lesson {
   ) {}
 }
 
+export class StudentSchedule {
+  constructor(
+    public teacherScheduleId: number,
+    public schoolId: string,
+    public activeSchoolYear: number,
+    public studentId: number,
+    public dayOfWeek: string,
+    public hour: string,
+    public attributionId: string,
+    public lessonSubject: string,
+    public lessonPeriodsPerWeek: string,
+    public teacherId: string,
+    public teacherFirstName: string,
+    public teacherLastName: string,
+    public classroomResourceId: null | any, // eslint-disable-line @typescript-eslint/no-explicit-any
+    public classroomResourceReference: null | any, // eslint-disable-line @typescript-eslint/no-explicit-any
+    public classroomResourceDescription: null | any, // eslint-disable-line @typescript-eslint/no-explicit-any
+    public classroomsYearlyReservations: any, // eslint-disable-line @typescript-eslint/no-explicit-any
+  ) {}
+}
+
 export class Teacher {
   /**
    *
