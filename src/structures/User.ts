@@ -1,3 +1,5 @@
+import { Address } from "./Misc";
+
 export class Lesson {
   /**
    *
@@ -57,5 +59,67 @@ export class Profile {
     public staffMember: boolean,
     public student: boolean,
     public type: string,
+  ) {}
+}
+
+export class Student {
+  /**
+   *
+   * @param address - The address of the student
+   * @param birthDate - The birthDate of the student
+   * @param classesHistory - All the classes the student was in
+   * @param email - Email of the student
+   * @param firstName - First name of the student
+   * @param gender - Gender of the student, ex "MALE"
+   * @param hasDaspa
+   * @param hasSpecificNeed
+   * @param hasValidEmail - If the email is valid
+   * @param id - StudentId
+   * @param lastName - Last name of the student
+   * @param parentRelations - Parents of the student
+   * @param photoLink - Link to a photo of the student. May expire quickly
+   * @param proEcoId - The proEco ID of the student if enabled
+   */
+  constructor(
+    public address: Address,
+    public birthDate: string,
+    public classesHistory: StudentClass[],
+    public email: string,
+    public firstName: string,
+    public gender: string,
+    public hasDaspa: boolean,
+    public hasSpecificNeed: boolean,
+    public hasValidEmail: boolean,
+    public id: number,
+    public lastName: string,
+    public parentRelations: StudentParent[],
+    public photoLink: string,
+    public proEcoId: number | undefined,
+  ) {}
+}
+
+export class StudentClass {
+  constructor(
+    public classId: number,
+    public className: string,
+    public endDate: null | string,
+    public startDate: null | string,
+    public year: number,
+  ) {}
+}
+
+export class StudentParent {
+  constructor(
+    public address: Address,
+    public email: string | undefined,
+    public firstName: string,
+    public hasValidEmail: boolean,
+    public id: string,
+    public parentId: number,
+    public lastName: string,
+    public communicationEnabled: boolean,
+    public communicationType: string | undefined,
+    public status: string,
+    public phoneNumber: string | undefined,
   ) {}
 }
