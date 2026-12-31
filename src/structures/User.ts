@@ -16,6 +16,27 @@ export class Lesson {
   ) {}
 }
 
+export class Schedule {
+  constructor(
+    public teacherScheduleId: number,
+    public schoolId: string,
+    public activeSchoolYear: numbr,
+    public studentId: number,
+    public dayOfWeek: string,
+    public hour: string,
+    public attributionId: string,
+    public lessonSubject: string,
+    public lessonPeriodsPerWeek: string,
+    public teacherId: string,
+    public teacherFirstName: string,
+    public teacherLastName: string,
+    public classroomResourceId: null | any,
+    public classroomResourceReference: null | any,
+    public classroomResourceDescription: null | any,
+    public classroomsYearlyReservations: any,
+  ) {}
+}
+
 export class Teacher {
   /**
    *

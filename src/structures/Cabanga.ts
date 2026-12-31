@@ -9,7 +9,7 @@ import {
   GetSchoolSettings,
   GetSchoolHolidays,
 } from "../routes/School";
-import { GetLessons, GetProfiles } from "../routes/User";
+import { GetLessons, GetProfiles, GetStudentSchedule } from "../routes/User";
 import { GetEvaluations } from "../routes/Evaluations";
 import { GetAbsences } from "../routes/Absences";
 import { CabangaOptions, RefreshedTokens } from "../types/Options";
@@ -237,6 +237,13 @@ export class Cabanga {
       await this.refreshAccessToken();
     }
     return await GetProfiles(this.accessToken, this.manager);
+  }
+
+  async getSchedule() {
+    if (!this.options?.notRefreshBeforeEachRequest) {
+      await this.refreshAccessToken();
+    }
+    return await GetStudentSchedule(this.accessToken, this.manager, this.schoolId, this.userId)
   }
 
   // Evaluations related
