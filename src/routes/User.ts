@@ -40,7 +40,7 @@ export async function GetProfiles(accessToken: string, manager: RestManager) {
   });
 }
 
-export async function getStudent(
+export async function GetStudent(
   accessToken: string,
   manager: RestManager,
   schoolId: string,
