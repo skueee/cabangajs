@@ -22,6 +22,13 @@ export async function GetProfiles(accessToken: string, manager: RestManager) {
   });
 }
 
-export async function getStudent(accessToken: string, manager: RestManager, schoolId: string, userId: string) {
-  return await manager.get<Student>(USER_INFOS(schoolId, userId), undefined, { Authorization: "bearer " + accessToken, })
+export async function getStudent(
+  accessToken: string,
+  manager: RestManager,
+  schoolId: string,
+  userId: string,
+) {
+  return await manager.get<Student>(USER_INFOS(schoolId, userId), undefined, {
+    Authorization: "bearer " + accessToken,
+  });
 }
