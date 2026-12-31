@@ -20,7 +20,7 @@ export class StudentSchedule {
   constructor(
     public teacherScheduleId: number,
     public schoolId: string,
-    public activeSchoolYear: numbr,
+    public activeSchoolYear: number,
     public studentId: number,
     public dayOfWeek: string,
     public hour: string,
