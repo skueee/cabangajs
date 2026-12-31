@@ -1,3 +1,5 @@
+import { Address } from "./Misc";
+
 /**
  * A schedule is a little stucture containing a period of an hourtable and a label for it
  *
@@ -37,7 +39,7 @@ export class School {
    */
   constructor(
     public activeSchoolYear: number,
-    public address: SchoolAddress,
+    public address: Address,
     public administrationAttendanceAPIIntegrationEnabled: boolean,
     public cabangaLite: boolean,
     public classes: SchoolClass[],
@@ -56,26 +58,6 @@ export class School {
     public staffMemberHorizonSynchronizationEnabled: boolean,
     public studentHorizonImportCompleted: boolean,
     public studentHorizonSynchronizationEnabled: boolean,
-  ) {}
-}
-
-export class SchoolAddress {
-  /**
-   *
-   * @param city - The city of the school
-   * @param street - The street of the school
-   * @param houseNumber - The number of the school in the street
-   * @param boxNumber - The box number of the school (if applicable)
-   * @param postalCode - The postal code of the school
-   * @param country - The country of the school
-   */
-  constructor(
-    public city: string,
-    public street: string,
-    public houseNumber: string,
-    public boxNumber: string | null,
-    public postalCode: string,
-    public country: string | null,
   ) {}
 }
 
